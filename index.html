@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>داشبورد پایش HTTP</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>پایش HTTP</h1>
+    <div id="session" hidden>
+      <span id="whoami"></span>
+      <button type="button" id="logout" class="ghost">خروج از حساب</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ورود و ثبت‌نام -->
+    <section id="auth-view">
+      <p id="auth-msg" class="msg" role="status" hidden></p>
+      <div class="auth-forms">
+        <form id="login-form" class="panel" novalidate>
+          <h2>ورود</h2>
+          <div class="field">
+            <label for="login-username">نام کاربری</label>
+            <input id="login-username" name="username" dir="ltr" autocomplete="username">
+            <small class="err" data-error-for="username"></small>
+          </div>
+          <div class="field">
+            <label for="login-password">گذرواژه</label>
+            <input id="login-password" name="password" type="password" dir="ltr" autocomplete="current-password">
+            <small class="err" data-error-for="password"></small>
+          </div>
+          <button type="submit">ورود</button>
+        </form>
+
+        <form id="register-form" class="panel" novalidate>
+          <h2>ثبت‌نام</h2>
+          <div class="field">
+            <label for="reg-username">نام کاربری</label>
+            <input id="reg-username" name="username" dir="ltr" autocomplete="username">
+            <small class="hint">۳ تا ۳۲ نویسه: حروف انگلیسی، رقم و _</small>
+            <small class="err" data-error-for="username"></small>
+          </div>
+          <div class="field">
+            <label for="reg-password">گذرواژه</label>
+            <input id="reg-password" name="password" type="password" dir="ltr" autocomplete="new-password">
+            <small class="hint">۸ تا ۶۴ نویسه</small>
+            <small class="err" data-error-for="password"></small>
+          </div>
+          <button type="submit">ایجاد حساب</button>
+          <p id="register-msg" class="msg" role="status" hidden></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- داشبورد -->
+    <div id="dash-view" hidden>
+      <section class="panel" aria-labelledby="urls-title">
+        <div class="panel-head">
+          <h2 id="urls-title">آدرس‌های پایش‌شده</h2>
+          <span id="url-count" class="muted"></span>
+          <button type="button" id="refresh" class="ghost">دریافت مجدد فهرست</button>
+        </div>
+        <p id="urls-msg" class="msg" role="status" hidden></p>
+        <div id="url-list"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="add-title">
+        <h2 id="add-title">ثبت آدرس جدید</h2>
+        <form id="add-form" class="row-form" novalidate>
+          <div class="field grow">
+            <label for="add-url">آدرس اینترنتی</label>
+            <input id="add-url" name="url" dir="ltr" placeholder="https://example.com">
+            <small class="err" data-error-for="url"></small>
+          </div>
+          <div class="field">
+            <label for="add-interval">بازه پایش (ثانیه)</label>
+            <input id="add-interval" name="interval" type="number" inputmode="numeric" min="30" max="300" value="60">
+            <small class="err" data-error-for="interval"></small>
+          </div>
+          <div class="field">
+            <label for="add-threshold">آستانه خطا</label>
+            <input id="add-threshold" name="threshold" type="number" inputmode="numeric" min="0" max="100" value="3">
+            <small class="err" data-error-for="threshold"></small>
+          </div>
+          <button type="submit">ثبت آدرس</button>
+        </form>
+        <p id="add-msg" class="msg" role="status" hidden></p>
+      </section>
+
+      <section class="panel" aria-labelledby="mon-title">
+        <h2 id="mon-title">آمار و هشدارها</h2>
+        <form id="stats-form" class="row-form" novalidate>
+          <div class="field grow">
+            <label for="mon-url">آدرس</label>
+            <select id="mon-url" dir="ltr"></select>
+          </div>
+          <div class="field">
+            <label for="stats-date">تاریخ (به وقت UTC)</label>
+            <input id="stats-date" type="date">
+          </div>
+          <button type="submit">نمایش آمار روزانه</button>
+        </form>
+        <p id="stats-msg" class="msg" role="status" hidden></p>
+        <div id="stats"></div>
+
+        <div class="panel-head sub">
+          <h3>هشدارها</h3>
+          <button type="button" id="alerts-refresh" class="ghost">دریافت مجدد</button>
+        </div>
+        <p id="alerts-msg" class="msg" role="status" hidden></p>
+        <div id="alerts"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <form id="base-form" novalidate>
+      <label for="base-url">آدرس سرور</label>
+      <input id="base-url" dir="ltr">
+      <button type="submit" class="ghost">ذخیره</button>
+      <button type="button" id="base-reset" class="ghost">بازگشت به پیش‌فرض</button>
+      <small class="err" id="base-err"></small>
+    </form>
+  </footer>
+
+  <dialog id="edit-dialog" aria-labelledby="edit-title">
+    <form id="edit-form" novalidate>
+      <h2 id="edit-title">ویرایش تنظیمات پایش</h2>
+      <p id="edit-url" class="url-text" dir="ltr"></p>
+      <p class="hint">آدرس اینترنتی قابل تغییر نیست؛ فقط بازه پایش و آستانه خطا را می‌توانید ویرایش کنید.</p>
+      <div class="field">
+        <label for="edit-interval">بازه پایش (ثانیه)</label>
+        <input id="edit-interval" name="interval" type="number" inputmode="numeric" min="30" max="300">
+        <small class="err" data-error-for="interval"></small>
+      </div>
+      <div class="field">
+        <label for="edit-threshold">آستانه خطا</label>
+        <input id="edit-threshold" name="threshold" type="number" inputmode="numeric" min="0" max="100">
+        <small class="err" data-error-for="threshold"></small>
+      </div>
+      <p id="edit-msg" class="msg" role="alert" hidden></p>
+      <div class="actions">
+        <button type="submit">ذخیره تغییرات</button>
+        <button type="button" id="edit-cancel" class="ghost">انصراف</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
