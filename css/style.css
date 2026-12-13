@@ -20,7 +20,7 @@ main { max-width: 62rem; margin: 0 auto; padding: 1rem; }
 .auth-forms { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1rem; }
 .auth-forms .panel { margin: 0; }
 
-/* forms */
+
 .field { display: flex; flex-direction: column; gap: .2rem; margin: .75rem 0; }
 .row-form { display: flex; flex-wrap: wrap; gap: .75rem 1rem; align-items: flex-start; }
 .row-form .field { margin: 0; }
@@ -38,13 +38,13 @@ button:disabled { opacity: .6; cursor: progress; }
 .err { color: var(--down); min-height: 1em; }
 .hint, .muted { color: var(--muted); font-size: .88rem; }
 
-/* messages */
+
 .msg { margin: .75rem 0; padding: .55rem .8rem; border-radius: 6px; border: 1px solid var(--line); background: #f4f6f8; }
 .msg[data-kind=ok] { background: var(--up-bg); border-color: var(--up); color: #0f4f37; }
 .msg[data-kind=error] { background: var(--down-bg); border-color: var(--down); color: #7d1c16; }
 .msg[data-kind=loading] { background: var(--pend-bg); border-color: var(--pend); color: #5e3800; }
 
-/* URL cards: the coloured rail + icon + label each state the status */
+
 .url-card { border: 1px solid var(--line); border-inline-start: 8px solid var(--pend); border-radius: 6px; padding: .8rem 1rem; margin-bottom: .75rem; }
 .url-card.up { border-inline-start-color: var(--up); }
 .url-card.down { border-inline-start-color: var(--down); background: #fff8f7; }
@@ -59,7 +59,7 @@ button:disabled { opacity: .6; cursor: progress; }
 .actions { display: flex; gap: .5rem; flex-wrap: wrap; }
 .empty { color: var(--muted); }
 
-/* statistics */
+
 .numbers { display: flex; flex-wrap: wrap; gap: 1rem; margin: 1rem 0 .5rem; }
 .numbers > div { flex: 1 1 8rem; border: 1px solid var(--line); border-radius: 6px; padding: .5rem .8rem; }
 .numbers strong { display: block; font-size: 1.6rem; line-height: 1.3; }
@@ -68,7 +68,7 @@ button:disabled { opacity: .6; cursor: progress; }
 .bar .ok { background: var(--up); } .bar .bad { background: var(--down); }
 .legend { margin: .4rem 0 0; font-size: .9rem; color: var(--muted); }
 
-/* alerts table */
+
 .table-wrap { overflow-x: auto; }
 table { border-collapse: collapse; width: 100%; min-width: 24rem; }
 th, td { text-align: start; padding: .5rem .7rem; border-bottom: 1px solid var(--line); }
